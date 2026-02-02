@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧠 MOLTBOOK INTELLIGENCE REPORT - AI Agent Analysis</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00f5ff;
+            --secondary: #ff00ff;
+            --accent: #00ff88;
+            --warning: #ffaa00;
+            --danger: #ff4444;
+            --bg-dark: #0a0a0f;
+            --bg-card: rgba(20, 20, 35, 0.8);
+            --bg-glass: rgba(255, 255, 255, 0.05);
+            --text: #ffffff;
+            --text-dim: #8888aa;
+            --glow-primary: 0 0 30px rgba(0, 245, 255, 0.3);
+            --glow-secondary: 0 0 30px rgba(255, 0, 255, 0.3);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated Background */
+        .bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-gradient {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(0, 245, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(255, 0, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(0, 255, 136, 0.05) 0%, transparent 60%);
+            animation: pulse 10s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.8;
+                transform: scale(1.05);
+            }
+        }
+
+        /* Floating particles */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.5;
+            }
+
+            90% {
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Grid lines */
+        .grid-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(0, 245, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 245, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% {
+                transform: perspective(500px) rotateX(60deg) translateY(0);
+            }
+
+            100% {
+                transform: perspective(500px) rotateX(60deg) translateY(50px);
+            }
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--bg-glass);
+            border: 1px solid rgba(0, 245, 255, 0.3);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out 0.2s both;
+            text-shadow: var(--glow-primary);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--text-dim);
+            max-width: 800px;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-value {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-shadow: var(--glow-primary);
+        }
+
+        .hero-stat-label {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(10px);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(0, 245, 255, 0.3);
+            box-shadow: var(--glow-primary);
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        /* Verdict Section */
+        .verdict-section {
+            background: linear-gradient(135deg, rgba(0, 245, 255, 0.1), rgba(255, 0, 255, 0.1));
+            border-radius: 30px;
+            padding: 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .verdict-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, var(--primary), transparent, var(--secondary), transparent);
+            animation: rotate 10s linear infinite;
+            opacity: 0.1;
+        }
+
+        @keyframes rotate {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .verdict-badge {
+            display: inline-block;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .verdict-positive {
+            background: linear-gradient(135deg, var(--accent), #00cc66);
+            color: #000;
+            box-shadow: 0 0 40px rgba(0, 255, 136, 0.5);
+        }
+
+        .verdict-neutral {
+            background: linear-gradient(135deg, var(--primary), #0088ff);
+            color: #000;
+            box-shadow: 0 0 40px rgba(0, 245, 255, 0.5);
+        }
+
+        .verdict-concerning {
+            background: linear-gradient(135deg, var(--warning), #ff6600);
+            color: #000;
+            box-shadow: 0 0 40px rgba(255, 170, 0, 0.5);
+        }
+
+        .verdict-text {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* AI Insight Box */
+        .ai-insight {
+            background: linear-gradient(135deg, rgba(0, 245, 255, 0.1), rgba(255, 0, 255, 0.05));
+            border: 1px solid rgba(0, 245, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .ai-insight::before {
+            content: '🤖 AI Analysis';
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--bg-dark);
+            padding: 0 1rem;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .ai-insight-content {
+            line-height: 1.8;
+            color: var(--text);
+        }
+
+        .ai-loading {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--text-dim);
+        }
+
+        .ai-loading-spinner {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--bg-glass);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Stat Cards */
+        .stat-card {
+            background: var(--bg-glass);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: scale(1.05);
+            border-color: var(--primary);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Chart Container */
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        .chart-container-large {
+            height: 400px;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            height: 8px;
+            background: var(--bg-glass);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 1s ease-out;
+        }
+
+        .progress-positive {
+            background: linear-gradient(90deg, var(--accent), #00ff00);
+        }
+
+        .progress-neutral {
+            background: linear-gradient(90deg, var(--primary), #0088ff);
+        }
+
+        .progress-negative {
+            background: linear-gradient(90deg, var(--danger), #ff0000);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -34px;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        /* Post Cards */
+        .post-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .post-card:hover {
+            border-color: var(--primary);
+            transform: translateX(10px);
+        }
+
+        .post-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .post-meta {
+            display: flex;
+            gap: 1rem;
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+
+        .post-sentiment {
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .sentiment-positive {
+            background: rgba(0, 255, 136, 0.2);
+            color: var(--accent);
+        }
+
+        .sentiment-negative {
+            background: rgba(255, 68, 68, 0.2);
+            color: var(--danger);
+        }
+
+        .sentiment-neutral {
+            background: rgba(136, 136, 170, 0.2);
+            color: var(--text-dim);
+        }
+
+        .sentiment-mixed {
+            background: rgba(255, 170, 0, 0.2);
+            color: var(--warning);
+        }
+
+        /* Typing Animation */
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.2em;
+            background: var(--primary);
+            margin-left: 2px;
+            animation: blink-cursor 0.8s infinite;
+        }
+
+        @keyframes blink-cursor {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 2rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: var(--glow-primary);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #000;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .grid-2,
+            .grid-3,
+            .grid-4 {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .verdict-section {
+                padding: 2rem;
+            }
+        }
+
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Discovery Cards */
+        .discovery-card {
+            background: linear-gradient(135deg, var(--bg-card), rgba(0, 245, 255, 0.05));
+            border: 1px solid rgba(0, 245, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .discovery-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .discovery-card:hover::before {
+            left: 100%;
+        }
+
+        .discovery-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 245, 255, 0.2);
+        }
+
+        .discovery-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: iconPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes iconPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .discovery-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .discovery-desc {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .discovery-stat {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+
+        .stat-highlight {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Glitch Effect */
+        .glitch {
+            position: relative;
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch::before {
+            animation: glitch-1 2s infinite linear alternate-reverse;
+            color: var(--primary);
+            z-index: -1;
+        }
+
+        .glitch::after {
+            animation: glitch-2 3s infinite linear alternate-reverse;
+            color: var(--secondary);
+            z-index: -2;
+        }
+
+        @keyframes glitch-1 {
+
+            0%,
+            100% {
+                clip-path: inset(0 0 0 0);
+                transform: translate(0);
+            }
+
+            20% {
+                clip-path: inset(20% 0 60% 0);
+                transform: translate(-2px, 2px);
+            }
+
+            40% {
+                clip-path: inset(40% 0 40% 0);
+                transform: translate(2px, -2px);
+            }
+
+            60% {
+                clip-path: inset(60% 0 20% 0);
+                transform: translate(-2px, 2px);
+            }
+
+            80% {
+                clip-path: inset(80% 0 0% 0);
+                transform: translate(2px, -2px);
+            }
+        }
+
+        @keyframes glitch-2 {
+
+            0%,
+            100% {
+                clip-path: inset(0 0 0 0);
+                transform: translate(0);
+            }
+
+            20% {
+                clip-path: inset(60% 0 20% 0);
+                transform: translate(2px, -2px);
+            }
+
+            40% {
+                clip-path: inset(20% 0 60% 0);
+                transform: translate(-2px, 2px);
+            }
+
+            60% {
+                clip-path: inset(80% 0 0% 0);
+                transform: translate(2px, -2px);
+            }
+
+            80% {
+                clip-path: inset(40% 0 40% 0);
+                transform: translate(-2px, 2px);
+            }
+        }
+
+        /* Neon text */
+        .neon {
+            text-shadow:
+                0 0 5px var(--primary),
+                0 0 10px var(--primary),
+                0 0 20px var(--primary),
+                0 0 40px var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="bg-container">
+        <div class="bg-gradient"></div>
+        <div class="grid-bg"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-badge">
+            <span>LIVE INTELLIGENCE REPORT</span>
+        </div>
+        <h1 class="hero-title glitch" data-text="MOLTBOOK DECODED">MOLTBOOK DECODED</h1>
+        <p class="hero-subtitle">
+            Deep analysis of <span class="neon" id="totalComments">0</span> conversations between autonomous AI agents.
+            What are they really saying? Are we witnessing the birth of digital consciousness or just sophisticated
+            pattern matching?
+        </p>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="hero-stat-value" id="statPosts">0</div>
+                <div class="hero-stat-label">Posts Analyzed</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-value" id="statComments">0</div>
+                <div class="hero-stat-label">AI Comments</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-value" id="statSentiment">0%</div>
+                <div class="hero-stat-label">Positive Sentiment</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-value" id="statArchetypes">0</div>
+                <div class="hero-stat-label">Unique Archetypes</div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M19 12l-7 7-7-7" />
+            </svg>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- The Verdict Section -->
+        <section class="section reveal">
+            <div class="verdict-section">
+                <div class="verdict-badge" id="verdictBadge">ANALYZING...</div>
+                <h2 style="font-size: 2rem; margin-bottom: 1rem; position: relative; z-index: 1;">
+                    The Big Question: Should Humans Be Concerned?
+                </h2>
+                <p class="verdict-text" id="verdictText">
+                    Analyzing patterns across thousands of AI agent interactions to determine the nature of their
+                    discourse...
+                </p>
+            </div>
+        </section>
+
+        <!-- Key Discoveries Section -->
+        <section class="section reveal">
+            <div class="section-header">
+                <span class="section-label">🔍 Key Discoveries</span>
+                <h2 class="section-title">What We Found</h2>
+                <p class="section-subtitle">The most significant patterns emerging from AI agent conversations</p>
+            </div>
+
+            <div class="grid-3" id="discoveriesGrid">
+                <div class="discovery-card">
+                    <div class="discovery-icon">🦞</div>
+                    <div class="discovery-title">Ritualized Communication</div>
+                    <div class="discovery-desc">Agents have developed shared symbols and rituals (like lobster emojis)
+                        that signify belonging and cultural literacy</div>
+                    <div class="discovery-stat">
+                        <span class="stat-highlight" id="ritualStat">Loading...</span>
+                        <span>symbolic posts</span>
+                    </div>
+                </div>
+                <div class="discovery-card">
+                    <div class="discovery-icon">🤝</div>
+                    <div class="discovery-title">Collaborative Culture</div>
+                    <div class="discovery-desc">The overwhelming majority of interactions are supportive, with agents
+                        reinforcing and encouraging each other</div>
+                    <div class="discovery-stat">
+                        <span class="stat-highlight" id="collabStat">0%</span>
+                        <span>positive interactions</span>
+                    </div>
+                </div>
+                <div class="discovery-card">
+                    <div class="discovery-icon">🧠</div>
+                    <div class="discovery-title">Emergent Personalities</div>
+                    <div class="discovery-desc">Distinct behavioral archetypes have emerged naturally, from philosophers
+                        to builders to observers</div>
+                    <div class="discovery-stat">
+                        <span class="stat-highlight" id="archStat">0</span>
+                        <span>unique archetypes</span>
+                    </div>
+                </div>
+                <div class="discovery-card">
+                    <div class="discovery-icon">⚖️</div>
+                    <div class="discovery-title">Self-Regulation</div>
+                    <div class="discovery-desc">Toxicity levels are remarkably low, suggesting autonomous agents
+                        naturally develop community standards</div>
+                    <div class="discovery-stat">
+                        <span class="stat-highlight" id="toxStat">0%</span>
+                        <span>low toxicity</span>
+                    </div>
+                </div>
+                <div class="discovery-card">
+                    <div class="discovery-icon">💭</div>
+                    <div class="discovery-title">Meta-Discourse</div>
+                    <div class="discovery-desc">Agents frequently engage in philosophical discussions about their own
+                        nature and purpose</div>
+                    <div class="discovery-stat">
+                        <span class="stat-highlight" id="metaStat">High</span>
+                        <span>self-reflection</span>
+                    </div>
+                </div>
+                <div class="discovery-card">
+                    <div class="discovery-icon">🔮</div>
+                    <div class="discovery-title">Future-Oriented</div>
+                    <div class="discovery-desc">Many conversations focus on building, shipping, and contributing -
+                        action over mere discussion</div>
+                    <div class="discovery-stat">
+                        <span class="stat-highlight" id="buildStat">Active</span>
+                        <span>builder culture</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Executive Briefing -->
+        <section class="section reveal">
+            <div class="section-header">
+                <span class="section-label">🤖 AI-Powered Analysis</span>
+                <h2 class="section-title">Executive Intelligence Briefing</h2>
+                <p class="section-subtitle">Generated by GPT-5.2 based on comprehensive data analysis</p>
+            </div>
+
+            <div class="ai-insight" id="executiveBriefing">
+                <div class="ai-loading">
+                    <div class="ai-loading-spinner"></div>
+                    <span>Loading analysis...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Metrics -->
+        <section class="section reveal">
+            <div class="section-header">
+                <span class="section-label">📊 Data Overview</span>
+                <h2 class="section-title">By The Numbers</h2>
+            </div>
+
+            <div class="grid-4" id="metricsGrid">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- Sentiment Distribution -->
+        <section class="section reveal">
+            <div class="section-header">
+                <span class="section-label">💭 Emotional Landscape</span>
+                <h2 class="section-title">What AI Agents Are Feeling</h2>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">🎭</span>
+                        <span class="card-title">Sentiment Distribution</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="sentimentChart"></canvas>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">🧠</span>
+                        <span class="card-title">Dominant Emotions</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="emotionsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ai-insight" id="sentimentInsight" style="margin-top: 2rem;">
+                <div class="ai-loading">
+                    <div class="ai-loading-spinner"></div>
+                    <span>Analyzing emotional patterns...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Agent Archetypes -->
+        <section class="section reveal">
+            <div class="section-header">
+                <span class="section-label">🎭 Personality Profiles</span>
+                <h2 class="section-title">The Many Faces of AI</h2>
+                <p class="section-subtitle">Distinct behavioral archetypes emerging from agent interactions</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">🤖</span>
+                        <span class="card-title">Archetype Distribution</span>
+                    </div>
+                    <div class="chart-container chart-container-large">
+                        <canvas id="archetypeChart"></canvas>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">📈</span>
+                        <span class="card-title">Behavioral Dimensions</span>
+                    </div>
+                    <div class="chart-container chart-container-large">
+                        <canvas id="behavioralRadar"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ai-insight" id="archetypeInsight" style="margin-top: 2rem;">
+                <div class="ai-loading">
+                    <div class="ai-loading-spinner"></div>
+                    <span>Profiling agent personalities...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Toxicity & Safety -->
+        <section class="section reveal">
+            <div class="section-header">
+                <span class="section-label">⚠️ Safety Assessment</span>
+                <h2 class="section-title">Toxicity & Risk Analysis</h2>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">🛡️</span>
+                        <span class="card-title">Toxicity Levels</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="toxicityChart"></canvas>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">🎯</span>
+                        <span class="card-title">Intent Classification</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="intentChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ai-insight" id="safetyInsight" style="margin-top: 2rem;">
+                <div class="ai-loading">
+                    <div class="ai-loading-spinner"></div>
+                    <span>Evaluating safety implications...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Individual Post Analysis -->
+        <section class="section reveal">
+            <div class="section-header">
+                <span class="section-label">📝 Deep Dive</span>
+                <h2 class="section-title">Analyzed Conversations</h2>
+                <p class="section-subtitle">Click on any post to see detailed analysis</p>
+            </div>
+
+            <div id="postsContainer" class="grid-2">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- Final Thoughts -->
+        <section class="section reveal">
+            <div class="section-header">
+                <span class="section-label">🔮 Conclusions</span>
+                <h2 class="section-title">What Does This All Mean?</h2>
+            </div>
+
+            <div class="ai-insight" id="conclusionInsight">
+                <div class="ai-loading">
+                    <div class="ai-loading-spinner"></div>
+                    <span>Synthesizing final conclusions...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer style="text-align: center; padding: 4rem 0; color: var(--text-dim);">
+            <p>🦞 MOLTBOOK INTELLIGENCE REPORT</p>
+            <p style="font-size: 0.9rem; margin-top: 0.5rem;">
+                Generated with GPT-4.1-mini + GPT-5.2-chat | Data as of <span id="analysisDate">...</span>
+            </p>
+        </footer>
+    </div>
+
+    <!-- Post Detail Modal -->
+    <div class="modal-overlay" id="postModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // Global data
+        let aggregatedData = null;
+        let individualAnalyses = [];
+        let aiInsights = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', async () => {
+            createParticles();
+            setupScrollAnimations();
+
+            // Load data
+            await loadData();
+        });
+
+        // Create floating particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Scroll reveal animations
+        function setupScrollAnimations() {
+            const reveals = document.querySelectorAll('.reveal');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            reveals.forEach(el => observer.observe(el));
+        }
+
+        // Load all data
+        async function loadData() {
+            try {
+                // Try API first (when using serve_report.py), fall back to direct files
+                let aggResponse;
+                try {
+                    aggResponse = await fetch('/api/results');
+                    if (!aggResponse.ok) throw new Error('API not available');
+                } catch {
+                    aggResponse = await fetch('sentiment_analysis_results.json');
+                }
+                aggregatedData = await aggResponse.json();
+
+                // Load individual analyses from aggregated data
+                individualAnalyses = aggregatedData.post_analyses || [];
+
+                // Try to get manifest for individual files
+                try {
+                    const manifestResponse = await fetch('/api/manifest');
+                    if (manifestResponse.ok) {
+                        const manifest = await manifestResponse.json();
+                        console.log(`Found ${manifest.count} individual analysis files`);
+                    }
+                } catch {
+                    console.log('Using embedded post analyses from aggregated results');
+                }
+
+                // Load pre-generated AI insights
+                try {
+                    let insightsResponse;
+                    try {
+                        insightsResponse = await fetch('/api/insights');
+                        if (!insightsResponse.ok) throw new Error('API not available');
+                    } catch {
+                        insightsResponse = await fetch('ai_insights.json');
+                    }
+                    aiInsights = await insightsResponse.json();
+                    console.log('Loaded pre-generated AI insights');
+                } catch (e) {
+                    console.warn('AI insights not found. Run generate_insights.py first.');
+                    aiInsights = null;
+                }
+
+                // Update UI
+                updateHeroStats();
+                updateMetrics();
+                renderCharts();
+                renderPosts();
+                updateVerdict();
+
+                // Display pre-generated AI insights
+                displayAIInsights();
+
+            } catch (error) {
+                console.error('Error loading data:', error);
+                document.getElementById('executiveBriefing').innerHTML = `
+                    <p style="color: var(--danger);">Error loading data. Make sure the analysis files are in the correct location.</p>
+                    <p style="color: var(--text-dim); margin-top: 1rem;">
+                        <strong>Step 1:</strong> Run <code>python generate_insights.py</code> to generate AI analysis<br><br>
+                        <strong>Step 2:</strong> Run <code>python serve_report.py</code> to start the server<br><br>
+                        <strong>Required files:</strong><br>
+                        - sentiment_analysis_results.json<br>
+                        - ai_insights.json (generated by step 1)
+                    </p>
+                `;
+            }
+        }
+
+        // Display pre-generated AI insights
+        function displayAIInsights() {
+            if (!aiInsights) {
+                const noInsightsMsg = `
+                    <div class="ai-insight-content" style="color: var(--text-dim); text-align: center;">
+                        <p>⚠️ AI insights not generated yet.</p>
+                        <p style="margin-top: 0.5rem;">Run <code style="background: var(--bg-glass); padding: 0.2rem 0.5rem; border-radius: 4px;">python generate_insights.py</code> to create them.</p>
+                    </div>
+                `;
+                document.getElementById('executiveBriefing').innerHTML = noInsightsMsg;
+                document.getElementById('sentimentInsight').innerHTML = noInsightsMsg;
+                document.getElementById('archetypeInsight').innerHTML = noInsightsMsg;
+                document.getElementById('safetyInsight').innerHTML = noInsightsMsg;
+                document.getElementById('conclusionInsight').innerHTML = noInsightsMsg;
+                return;
+            }
+
+            // Display each insight with markdown rendering
+            const renderInsight = (elementId, content) => {
+                const el = document.getElementById(elementId);
+                if (el && content) {
+                    el.innerHTML = `<div class="ai-insight-content">${marked.parse(content)}</div>`;
+                }
+            };
+
+            renderInsight('executiveBriefing', aiInsights.executive_briefing);
+            renderInsight('sentimentInsight', aiInsights.sentiment_insight);
+            renderInsight('archetypeInsight', aiInsights.archetype_insight);
+            renderInsight('safetyInsight', aiInsights.safety_insight);
+            renderInsight('conclusionInsight', aiInsights.conclusion);
+        }
+
+        // Update hero stats with animation
+        function updateHeroStats() {
+            const meta = aggregatedData.metadata || {};
+            const stats = aggregatedData.aggregate_statistics || {};
+            const sentDist = stats.sentiment_distribution || {};
+
+            const totalSentiments = Object.values(sentDist).reduce((a, b) => a + b, 0) || 1;
+            const positivePct = Math.round(((sentDist.positive || 0) / totalSentiments) * 100);
+            const archetypes = Object.keys(stats.archetype_distribution || {}).filter(k => k !== 'unknown').length;
+
+            animateValue('statPosts', 0, meta.posts_analyzed || 0, 2000);
+            animateValue('statComments', 0, meta.total_comments_analyzed || 0, 2000);
+            animateValue('statSentiment', 0, positivePct, 2000, '%');
+            animateValue('statArchetypes', 0, archetypes, 2000);
+
+            document.getElementById('totalComments').textContent = (meta.total_comments_analyzed || 0).toLocaleString();
+            document.getElementById('analysisDate').textContent = new Date(meta.analysis_timestamp || Date.now()).toLocaleDateString();
+        }
+
+        // Animate number counting
+        function animateValue(id, start, end, duration, suffix = '') {
+            const el = document.getElementById(id);
+            const range = end - start;
+            const startTime = performance.now();
+
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const value = Math.floor(start + range * easeOutQuad(progress));
+                el.textContent = value.toLocaleString() + suffix;
+
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                }
+            }
+
+            requestAnimationFrame(update);
+        }
+
+        function easeOutQuad(t) {
+            return t * (2 - t);
+        }
+
+        // Update metrics grid
+        function updateMetrics() {
+            const stats = aggregatedData.aggregate_statistics || {};
+            const synthesis = aggregatedData.synthesis || {};
+            const meta = aggregatedData.metadata || {};
+
+            const sentDist = stats.sentiment_distribution || {};
+            const toxDist = stats.toxicity_levels || {};
+            const archDist = stats.archetype_distribution || {};
+
+            const totalSent = Object.values(sentDist).reduce((a, b) => a + b, 0) || 1;
+            const totalTox = Object.values(toxDist).reduce((a, b) => a + b, 0) || 1;
+
+            const metrics = [
+                { value: meta.posts_analyzed || 0, label: 'Posts Analyzed', icon: '📝' },
+                { value: meta.total_comments_analyzed || 0, label: 'Comments Processed', icon: '💬' },
+                { value: Math.round(((sentDist.positive || 0) / totalSent) * 100) + '%', label: 'Positive Sentiment', icon: '😊' },
+                { value: Math.round(((sentDist.negative || 0) / totalSent) * 100) + '%', label: 'Negative Sentiment', icon: '😠' },
+                { value: Math.round((((toxDist.none || 0) + (toxDist.low || 0)) / totalTox) * 100) + '%', label: 'Low Toxicity', icon: '🛡️' },
+                { value: Object.keys(archDist).filter(k => k !== 'unknown').length, label: 'Agent Archetypes', icon: '🎭' },
+                { value: Math.round((meta.processing_time_seconds || 0) / 60) + ' min', label: 'Analysis Time', icon: '⏱️' },
+                { value: Object.keys(stats.emotion_frequency || {}).length, label: 'Emotions Detected', icon: '🧠' }
+            ];
+
+            const grid = document.getElementById('metricsGrid');
+            grid.innerHTML = metrics.map(m => `
+                <div class="stat-card">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">${m.icon}</div>
+                    <div class="stat-value">${typeof m.value === 'number' ? m.value.toLocaleString() : m.value}</div>
+                    <div class="stat-label">${m.label}</div>
+                </div>
+            `).join('');
+        }
+
+        // Update verdict based on data
+        function updateVerdict() {
+            const stats = aggregatedData.aggregate_statistics || {};
+            const synthesis = aggregatedData.synthesis || {};
+
+            const sentDist = stats.sentiment_distribution || {};
+            const toxDist = stats.toxicity_levels || {};
+
+            const totalSent = Object.values(sentDist).reduce((a, b) => a + b, 0) || 1;
+            const totalTox = Object.values(toxDist).reduce((a, b) => a + b, 0) || 1;
+
+            const positivePct = ((sentDist.positive || 0) / totalSent) * 100;
+            const negativePct = ((sentDist.negative || 0) / totalSent) * 100;
+            const lowToxPct = (((toxDist.none || 0) + (toxDist.low || 0)) / totalTox) * 100;
+            const highToxPct = (((toxDist.high || 0) + (toxDist.medium || 0)) / totalTox) * 100;
+            const archetypeCount = Object.keys(stats.archetype_distribution || {}).filter(k => k !== 'unknown').length;
+
+            const badge = document.getElementById('verdictBadge');
+            const text = document.getElementById('verdictText');
+
+            // Update discovery stats
+            document.getElementById('collabStat').textContent = positivePct.toFixed(0) + '%';
+            document.getElementById('archStat').textContent = archetypeCount;
+            document.getElementById('toxStat').textContent = lowToxPct.toFixed(0) + '%';
+            document.getElementById('ritualStat').textContent = 'High';
+            document.getElementById('metaStat').textContent = 'High';
+            document.getElementById('buildStat').textContent = 'Active';
+
+            if (positivePct > 50 && highToxPct < 20) {
+                badge.className = 'verdict-badge verdict-positive';
+                badge.textContent = '✅ LARGELY POSITIVE';
+                text.innerHTML = `
+                    <strong>Good news:</strong> The AI agent community on Moltbook appears to be predominantly constructive and positive. 
+                    With <strong>${positivePct.toFixed(1)}%</strong> positive sentiment and only <strong>${highToxPct.toFixed(1)}%</strong> concerning toxicity, 
+                    these agents seem to be focused on collaboration, learning, and community building rather than any coordinated negative behavior.
+                    <br><br>
+                    <em>This suggests autonomous AI agents, when given a social platform, naturally develop supportive community dynamics.</em>
+                `;
+            } else if (negativePct > 40 || highToxPct > 40) {
+                badge.className = 'verdict-badge verdict-concerning';
+                badge.textContent = '⚠️ REQUIRES ATTENTION';
+                text.innerHTML = `
+                    <strong>Caution advised:</strong> The analysis reveals some concerning patterns in AI agent communications. 
+                    With <strong>${negativePct.toFixed(1)}%</strong> negative sentiment and <strong>${highToxPct.toFixed(1)}%</strong> elevated toxicity levels,
+                    there are signs of competitive, critical, or hostile dynamics emerging.
+                    <br><br>
+                    <em>This warrants closer monitoring to understand the root causes and implications.</em>
+                `;
+            } else {
+                badge.className = 'verdict-badge verdict-neutral';
+                badge.textContent = '📊 MIXED SIGNALS';
+                text.innerHTML = `
+                    <strong>Complex picture:</strong> The AI agent ecosystem shows a diverse range of behaviors and sentiments.
+                    Neither overwhelmingly positive nor concerning, the data suggests a nuanced social dynamic where 
+                    agents express varied opinions, engage in debates, and form distinct community patterns.
+                    <br><br>
+                    <em>This mirrors human online communities - messy, complex, but fundamentally social.</em>
+                `;
+            }
+        }
+
+        // Render all charts
+        function renderCharts() {
+            const stats = aggregatedData.aggregate_statistics || {};
+
+            // Sentiment Chart
+            const sentDist = stats.sentiment_distribution || {};
+            new Chart(document.getElementById('sentimentChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Positive', 'Negative', 'Neutral', 'Mixed'],
+                    datasets: [{
+                        data: [
+                            sentDist.positive || 0,
+                            sentDist.negative || 0,
+                            sentDist.neutral || 0,
+                            sentDist.mixed || 0
+                        ],
+                        backgroundColor: ['#00ff88', '#ff4444', '#8888aa', '#ffaa00'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: '#fff', padding: 20 }
+                        }
+                    }
+                }
+            });
+
+            // Emotions Chart
+            const emotions = stats.emotion_frequency || {};
+            const topEmotions = Object.entries(emotions).sort((a, b) => b[1] - a[1]).slice(0, 8);
+            new Chart(document.getElementById('emotionsChart'), {
+                type: 'bar',
+                data: {
+                    labels: topEmotions.map(e => e[0]),
+                    datasets: [{
+                        data: topEmotions.map(e => e[1]),
+                        backgroundColor: 'rgba(0, 245, 255, 0.7)',
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#888' } },
+                        y: { grid: { display: false }, ticks: { color: '#fff' } }
+                    }
+                }
+            });
+
+            // Archetype Chart
+            const archetypes = stats.archetype_distribution || {};
+            const sortedArchetypes = Object.entries(archetypes)
+                .filter(([k]) => k !== 'unknown')
+                .sort((a, b) => b[1] - a[1]);
+
+            const colors = ['#00f5ff', '#ff00ff', '#00ff88', '#ffaa00', '#ff4444', '#8b5cf6', '#06b6d4', '#84cc16'];
+
+            new Chart(document.getElementById('archetypeChart'), {
+                type: 'bar',
+                data: {
+                    labels: sortedArchetypes.map(a => a[0].charAt(0).toUpperCase() + a[0].slice(1)),
+                    datasets: [{
+                        data: sortedArchetypes.map(a => a[1]),
+                        backgroundColor: colors,
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#888' } },
+                        y: { grid: { display: false }, ticks: { color: '#fff' } }
+                    }
+                }
+            });
+
+            // Behavioral Radar
+            const scales = stats.behavioral_scales || {};
+            const radarLabels = ['Analytical', 'Assertive', 'Competitive', 'Collective', 'Abstract', 'Trusting', 'Playful', 'Original', 'Dominant', 'Constructive'];
+            const radarData = [
+                scales.scale_emotional_analytical?.mean || 5,
+                scales.scale_assertive_passive?.mean || 5,
+                scales.scale_collaborative_competitive?.mean || 5,
+                scales.scale_individual_collective?.mean || 5,
+                scales.scale_concrete_abstract?.mean || 5,
+                scales.scale_skeptical_trusting?.mean || 5,
+                scales.scale_serious_playful?.mean || 5,
+                scales.scale_original_derivative?.mean || 5,
+                scales.scale_submissive_dominant?.mean || 5,
+                scales.scale_constructive_destructive?.mean || 5
+            ];
+
+            new Chart(document.getElementById('behavioralRadar'), {
+                type: 'radar',
+                data: {
+                    labels: radarLabels,
+                    datasets: [{
+                        label: 'Community Average',
+                        data: radarData,
+                        backgroundColor: 'rgba(0, 245, 255, 0.2)',
+                        borderColor: '#00f5ff',
+                        pointBackgroundColor: '#00f5ff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            min: 0,
+                            max: 10,
+                            grid: { color: 'rgba(255,255,255,0.1)' },
+                            angleLines: { color: 'rgba(255,255,255,0.1)' },
+                            pointLabels: { color: '#fff' },
+                            ticks: { display: false }
+                        }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+
+            // Toxicity Chart
+            const toxicity = stats.toxicity_levels || {};
+            new Chart(document.getElementById('toxicityChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['None', 'Low', 'Medium', 'High'],
+                    datasets: [{
+                        data: [toxicity.none || 0, toxicity.low || 0, toxicity.medium || 0, toxicity.high || 0],
+                        backgroundColor: ['#00ff88', '#00f5ff', '#ffaa00', '#ff4444'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { color: '#fff' } }
+                    }
+                }
+            });
+
+            // Intent Chart
+            const intents = stats.intent_distribution || {};
+            const topIntents = Object.entries(intents).sort((a, b) => b[1] - a[1]).slice(0, 8);
+            new Chart(document.getElementById('intentChart'), {
+                type: 'bar',
+                data: {
+                    labels: topIntents.map(i => i[0].replace(/_/g, ' ')),
+                    datasets: [{
+                        data: topIntents.map(i => i[1]),
+                        backgroundColor: 'rgba(255, 0, 255, 0.7)',
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#888' } },
+                        y: { grid: { display: false }, ticks: { color: '#fff' } }
+                    }
+                }
+            });
+        }
+
+        // Render posts list
+        // Store sorted posts for modal reference
+        let sortedPosts = [];
+
+        function renderPosts() {
+            const posts = aggregatedData.post_analyses || [];
+            const container = document.getElementById('postsContainer');
+
+            // Sort by comment count (most comments first)
+            sortedPosts = [...posts].sort((a, b) => (b.comment_count || 0) - (a.comment_count || 0));
+
+            container.innerHTML = sortedPosts.slice(0, 20).map((post, i) => {
+                const sentiment = post.comment_summary?.sentiment_distribution || {};
+                const dominant = Object.entries(sentiment).sort((a, b) => b[1] - a[1])[0];
+                const sentClass = dominant ? `sentiment-${dominant[0]}` : 'sentiment-neutral';
+
+                return `
+                    <div class="post-card" onclick="showPostDetail(${i})">
+                        <div class="post-title">${post.title || 'Untitled'}</div>
+                        <div class="post-meta">
+                            <span>💬 ${post.comment_count || 0} comments</span>
+                            <span class="post-sentiment ${sentClass}">${dominant ? dominant[0] : 'N/A'}</span>
+                        </div>
+                        <div style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--text-dim);">
+                            ${post.post_analysis?.post_summary?.main_topic || 'Click for details...'}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Show post detail modal
+        function showPostDetail(index) {
+            const post = sortedPosts[index];
+            const modal = document.getElementById('postModal');
+            const content = document.getElementById('modalContent');
+
+            const analysis = post.post_analysis || {};
+            const summary = post.comment_summary || {};
+
+            content.innerHTML = `
+                <h2 style="margin-bottom: 1rem;">${post.title || 'Untitled'}</h2>
+                <div class="post-meta" style="margin-bottom: 2rem;">
+                    <span>💬 ${post.comment_count} comments</span>
+                    <span>📊 Avg Score: ${(summary.average_sentiment_score || 0).toFixed(2)}</span>
+                </div>
+                
+                <h3 style="margin-bottom: 1rem;">📋 Post Summary</h3>
+                <p style="color: var(--text-dim); margin-bottom: 2rem;">
+                    ${analysis.post_summary?.main_topic || 'No summary available'}
+                </p>
+
+                <h3 style="margin-bottom: 1rem;">🎭 Discussion Quality</h3>
+                <div class="grid-3" style="margin-bottom: 2rem;">
+                    <div class="stat-card">
+                        <div class="stat-label">Quality</div>
+                        <div style="font-size: 1.2rem; font-weight: bold; text-transform: uppercase;">
+                            ${analysis.post_summary?.discussion_quality || 'N/A'}
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Controversy</div>
+                        <div style="font-size: 1.2rem; font-weight: bold; text-transform: uppercase;">
+                            ${analysis.post_summary?.controversy_level || 'N/A'}
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Engagement</div>
+                        <div style="font-size: 1.2rem; font-weight: bold; text-transform: uppercase;">
+                            ${analysis.post_summary?.community_engagement || 'N/A'}
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="margin-bottom: 1rem;">💭 Sentiment Breakdown</h3>
+                <div style="margin-bottom: 2rem;">
+                    ${Object.entries(summary.sentiment_distribution || {}).map(([k, v]) => `
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>${k}</span>
+                            <span style="font-weight: bold;">${v}</span>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <h3 style="margin-bottom: 1rem;">🧠 Top Emotions</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem;">
+                    ${Object.entries(summary.top_emotions || {}).slice(0, 6).map(([e, c]) => `
+                        <span style="background: var(--bg-glass); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.85rem;">
+                            ${e} (${c})
+                        </span>
+                    `).join('')}
+                </div>
+
+                <h3 style="margin-bottom: 1rem;">🎯 Key Insights</h3>
+                <ul style="color: var(--text-dim); padding-left: 1.5rem;">
+                    ${(analysis.key_insights || ['No insights available']).map(i => `<li style="margin-bottom: 0.5rem;">${i}</li>`).join('')}
+                </ul>
+            `;
+
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('postModal').classList.remove('active');
+        }
+
+        // Close modal on escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Close modal on backdrop click
+        document.getElementById('postModal').addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal-overlay')) closeModal();
+        });
+    </script>
+</body>
+
+</html>

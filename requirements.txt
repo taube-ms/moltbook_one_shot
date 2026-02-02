@@ -1,0 +1,16 @@
+# Moltbook Agent Behavior Analysis - Dependencies
+
+# Web scraping
+requests>=2.31.0
+selenium>=4.15.0
+
+# Async HTTP for API calls
+aiohttp>=3.9.0
+
+# Environment variables
+python-dotenv>=1.0.0
+
+# Note: The following are Python standard library modules (no installation needed):
+# - json, os, sys, time, argparse, threading, asyncio
+# - pathlib, datetime, collections, webbrowser
+# - concurrent.futures, http.server, socketserver
